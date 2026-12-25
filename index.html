@@ -488,29 +488,133 @@
 
         /* ================= FLYER SHOWCASE ================= */
         .flyer-showcase {
-            display: grid;
-            grid-template-columns: 1fr 3fr;
-            gap: 40px;
             max-width: 1150px;
             margin: 0 auto;
-            align-items: stretch;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
+
+        .flyer-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 580px;
+            background: radial-gradient(circle at 50% 35%, rgba(0, 98, 155, 0.18), rgba(0, 40, 85, 0.35));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 28px 76px;
+            overflow: hidden;
+        }
+
+        .flyer-viewport {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .flyer-track {
+            display: flex;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .flyer-slide {
+            flex: 0 0 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: 4px 0;
+        }
+
+        .flyer-slide a {
+            display: block;
+            width: 100%;
+            max-width: 370px;
+            text-decoration: none;
+        }
+
+        .flyer-slide img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1587 / 2245;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.94);
+            opacity: 0.55;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+        }
+
+        .flyer-slide.active img {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .flyer-slide-caption {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            opacity: 0.4;
+            transition: opacity 0.5s ease;
+        }
+
+        .flyer-slide.active .flyer-slide-caption {
+            opacity: 1;
+        }
+
+        .flyer-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(0, 40, 85, 0.75);
+            color: #fff;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .flyer-nav:hover {
+            background: #00629B;
+            border-color: #4aa3df;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .flyer-nav:focus-visible {
+            outline: 3px solid #f4b400;
+            outline-offset: 3px;
+        }
+
+        .flyer-nav-prev { left: 16px; }
+        .flyer-nav-next { right: 16px; }
 
         .flyer-thumbs {
             display: flex;
-            flex-direction: column;
-            gap: 16px;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
         .flyer-thumb {
             position: relative;
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
+            width: 212px;
             background: rgba(255, 255, 255, 0.06);
             border: 2px solid rgba(255, 255, 255, 0.12);
             border-radius: 14px;
-            padding: 14px 16px 18px;
+            padding: 12px 14px 16px;
             cursor: pointer;
             text-align: left;
             font-family: 'Outfit', sans-serif;
@@ -519,8 +623,8 @@
         }
 
         .flyer-thumb img {
-            width: 76px;
-            height: 98px;
+            width: 56px;
+            height: 76px;
             object-fit: cover;
             border-radius: 8px;
             flex-shrink: 0;
@@ -528,9 +632,9 @@
             transition: filter 0.3s ease;
         }
 
-        .flyer-thumb span {
+        .flyer-thumb span.flyer-thumb-label {
             color: rgba(255, 255, 255, 0.78);
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-weight: 600;
             line-height: 1.35;
         }
@@ -551,7 +655,7 @@
             filter: saturate(1) brightness(1);
         }
 
-        .flyer-thumb.active span {
+        .flyer-thumb.active span.flyer-thumb-label {
             color: #fff;
         }
 
@@ -580,115 +684,116 @@
             animation: flyerProgress 4s linear forwards;
         }
 
+        .flyer-showcase:hover .flyer-progress::after {
+            animation-play-state: paused;
+        }
+
         @keyframes flyerProgress {
-            from {
-                width: 0;
-            }
-            to {
-                width: 100%;
-            }
-        }
-
-        .flyer-stage {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 560px;
-            background: radial-gradient(circle at 50% 35%, rgba(0, 98, 155, 0.18), rgba(0, 40, 85, 0.35));
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 24px;
-            padding: 30px;
-            overflow: hidden;
-        }
-
-        .flyer-main {
-            position: relative;
-            width: 100%;
-            max-width: 420px;
-            aspect-ratio: 3175 / 4490;
-        }
-
-        .flyer-main-img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 12px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
-            opacity: 0;
-            transform: scale(0.94);
-            transition: opacity 0.45s ease, transform 0.45s ease;
-            pointer-events: none;
-        }
-
-        .flyer-main-img.active {
-            opacity: 1;
-            transform: scale(1);
+            from { width: 0; }
+            to { width: 100%; }
         }
 
         @media (max-width: 900px) {
-            .flyer-showcase {
-                grid-template-columns: 1fr;
-                gap: 26px;
-            }
-
-            .flyer-thumbs {
-                flex-direction: row;
-                justify-content: center;
-                gap: 12px;
-            }
-
-            .flyer-thumb {
-                flex: 1;
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-                gap: 8px;
-                padding: 12px 8px 14px;
-                max-width: 170px;
-            }
-
-            .flyer-thumb img {
-                width: 100%;
-                height: auto;
-                aspect-ratio: 3175 / 4490;
-                max-width: 90px;
-            }
-
             .flyer-stage {
-                min-height: 420px;
-                padding: 22px;
+                min-height: 440px;
+                padding: 24px 56px;
             }
 
-            .flyer-main {
-                max-width: 320px;
-            }
+            .flyer-slide a { max-width: 290px; }
+            .flyer-thumb { width: 150px; gap: 8px; padding: 10px 10px 14px; }
+            .flyer-thumb img { width: 42px; height: 58px; }
+            .flyer-thumb span.flyer-thumb-label { font-size: 0.8rem; }
         }
 
         @media (max-width: 480px) {
-            .flyer-thumb {
-                padding: 10px 6px 12px;
-                gap: 6px;
-            }
-
-            .flyer-thumb img {
-                max-width: 76px;
-            }
-
-            .flyer-thumb span {
-                font-size: 0.78rem;
-            }
-
             .flyer-stage {
-                min-height: 340px;
-                padding: 16px;
+                min-height: 360px;
+                padding: 20px 44px;
             }
 
-            .flyer-main {
-                max-width: 240px;
+            .flyer-slide a { max-width: 220px; }
+            .flyer-nav { width: 36px; height: 36px; font-size: 0.9rem; }
+            .flyer-nav-prev { left: 8px; }
+            .flyer-nav-next { right: 8px; }
+            .flyer-thumbs { gap: 8px; }
+            .flyer-thumb {
+                width: calc(50% - 4px);
+                flex-direction: column;
+                text-align: center;
+                padding: 10px 6px 14px;
+            }
+            .flyer-thumb img { width: 48px; height: 66px; }
+            .flyer-thumb span.flyer-thumb-label { font-size: 0.76rem; }
+        }
+
+        /* ================= SPECIAL SESSION POSTER CARDS ================= */
+        .ss-poster-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 32px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .ss-poster-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 40, 85, 0.07);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .ss-poster-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0, 40, 85, 0.15);
+        }
+
+        .ss-poster-card a {
+            display: block;
+            overflow: hidden;
+        }
+
+        .ss-poster-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1587 / 2245;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .ss-poster-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .ss-poster-card h3 {
+            margin: 0;
+            padding: 10px 12px 13px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #002855;
+            line-height: 1.35;
+        }
+
+        @media (max-width: 1000px) {
+            .ss-poster-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .ss-poster-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .ss-poster-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -1717,48 +1822,139 @@
     <section class="section-modern bg-dark flyers-section" id="flyers">
         <div class="section-title">
             <h2>Calls for Submission</h2>
-            <p>Explore our calls for special sessions, workshop proposals, tutorials, and exhibits</p>
+            <p>Explore our calls for papers, special sessions, workshop proposals, tutorials, and exhibits</p>
         </div>
 
         <div class="flyer-showcase">
+            <div class="flyer-stage" aria-roledescription="carousel" aria-label="Calls for Submission">
+                <button class="flyer-nav flyer-nav-prev" type="button" aria-label="Previous flyer"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <div class="flyer-viewport">
+                    <div class="flyer-track">
+                        <div class="flyer-slide active" role="group" aria-roledescription="slide" aria-label="1 of 5: Call for Papers">
+                            <a href="assets/SS/CFP + CFSS.png" target="_blank" rel="noopener noreferrer">
+                                <img src="assets/SS/CFP + CFSS.png" alt="Call for Papers flyer" loading="lazy">
+                            </a>
+                            <div class="flyer-slide-caption">Call for Papers</div>
+                        </div>
+                        <div class="flyer-slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Special Sessions">
+                            <a href="assets/Special Sessions.jpg" target="_blank" rel="noopener noreferrer">
+                                <img src="assets/Special Sessions.jpg" alt="Call for Special Sessions flyer" loading="lazy">
+                            </a>
+                            <div class="flyer-slide-caption">Special Sessions</div>
+                        </div>
+                        <div class="flyer-slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Workshop Proposals">
+                            <a href="assets/Call for Workshop Proposals.jpg" target="_blank" rel="noopener noreferrer">
+                                <img src="assets/Call for Workshop Proposals.jpg" alt="Call for Workshop Proposals flyer" loading="lazy">
+                            </a>
+                            <div class="flyer-slide-caption">Workshop Proposals</div>
+                        </div>
+                        <div class="flyer-slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Tutorials">
+                            <a href="assets/Call for Tutorials.jpg" target="_blank" rel="noopener noreferrer">
+                                <img src="assets/Call for Tutorials.jpg" alt="Call for Tutorials flyer" loading="lazy">
+                            </a>
+                            <div class="flyer-slide-caption">Tutorials</div>
+                        </div>
+                        <div class="flyer-slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Call for Exhibits">
+                            <a href="assets/Call for Exhibits.jpg" target="_blank" rel="noopener noreferrer">
+                                <img src="assets/Call for Exhibits.jpg" alt="Call for Exhibits flyer" loading="lazy">
+                            </a>
+                            <div class="flyer-slide-caption">Call for Exhibits</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="flyer-nav flyer-nav-next" type="button" aria-label="Next flyer"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+
             <div class="flyer-thumbs" role="tablist" aria-label="Browse flyers">
                 <button class="flyer-thumb active" type="button" data-index="0" aria-selected="true">
-                    <img src="assets/Special Sessions.jpg" alt="Call for Special Sessions flyer thumbnail">
-                    <span>Special Sessions</span>
+                    <img src="assets/SS/CFP + CFSS.png" alt="Call for Papers flyer thumbnail">
+                    <span class="flyer-thumb-label">Call for Papers</span>
                     <span class="flyer-progress"></span>
                 </button>
 
                 <button class="flyer-thumb" type="button" data-index="1" aria-selected="false">
-                    <img src="assets/Call for Workshop Proposals.jpg" alt="Call for Workshop Proposals flyer thumbnail">
-                    <span>Workshop Proposals</span>
+                    <img src="assets/Special Sessions.jpg" alt="Call for Special Sessions flyer thumbnail">
+                    <span class="flyer-thumb-label">Special Sessions</span>
                     <span class="flyer-progress"></span>
                 </button>
 
                 <button class="flyer-thumb" type="button" data-index="2" aria-selected="false">
-                    <img src="assets/Call for Tutorials.jpg" alt="Call for Tutorials flyer thumbnail">
-                    <span>Tutorials</span>
+                    <img src="assets/Call for Workshop Proposals.jpg" alt="Call for Workshop Proposals flyer thumbnail">
+                    <span class="flyer-thumb-label">Workshop Proposals</span>
                     <span class="flyer-progress"></span>
                 </button>
 
                 <button class="flyer-thumb" type="button" data-index="3" aria-selected="false">
+                    <img src="assets/Call for Tutorials.jpg" alt="Call for Tutorials flyer thumbnail">
+                    <span class="flyer-thumb-label">Tutorials</span>
+                    <span class="flyer-progress"></span>
+                </button>
+
+                <button class="flyer-thumb" type="button" data-index="4" aria-selected="false">
                     <img src="assets/Call for Exhibits.jpg" alt="Call for Exhibits flyer thumbnail">
-                    <span>Call for Exhibits</span>
+                    <span class="flyer-thumb-label">Call for Exhibits</span>
                     <span class="flyer-progress"></span>
                 </button>
             </div>
+        </div>
+    </section>
 
-            <div class="flyer-stage">
-                <div class="flyer-main">
-                    <img class="flyer-main-img active" src="assets/Special Sessions.jpg"
-                        alt="Call for Special Sessions flyer">
-                    <img class="flyer-main-img" src="assets/Call for Workshop Proposals.jpg"
-                        alt="Call for Workshop Proposals flyer">
-                    <img class="flyer-main-img" src="assets/Call for Tutorials.jpg"
-                        alt="Call for Tutorials flyer">
-                    <img class="flyer-main-img" src="assets/Call for Exhibits.jpg"
-                        alt="Call for Exhibits flyer">
-                </div>
-            </div>
+    <!-- ================= SPECIAL SESSION POSTERS ================= -->
+    <section class="section-modern bg-light">
+        <div class="section-title">
+            <h2>Special Sessions</h2>
+            <p>Explore the posters of our special sessions</p>
+        </div>
+
+        <div class="ss-poster-grid">
+            <article class="ss-poster-card">
+                <a href="assets/SS/SS1.png" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/SS/SS1.png" alt="SS1 poster: Connected Intelligence and Emerging Technologies for Rehabilitation Engineering" loading="lazy">
+                </a>
+                <h3>SS1: Connected Intelligence and Emerging Technologies for Rehabilitation Engineering</h3>
+            </article>
+
+            <article class="ss-poster-card">
+                <a href="assets/SS/SS2.png" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/SS/SS2.png" alt="SS2 poster: Advanced UAV Technologies AI and Multi-Domain Applications" loading="lazy">
+                </a>
+                <h3>SS2: Advanced UAV Technologies AI and Multi-Domain Applications</h3>
+            </article>
+
+            <article class="ss-poster-card">
+                <a href="assets/SS/SS3.png" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/SS/SS3.png" alt="SS3 poster: Generative AI in Signal Processing and Circuits and Systems Education" loading="lazy">
+                </a>
+                <h3>SS3: Generative AI in Signal Processing and Circuits and Systems Education: Opportunities and Challenges</h3>
+            </article>
+
+            <article class="ss-poster-card">
+                <a href="assets/SS/SS5.png" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/SS/SS5.png" alt="SS5 poster: GeoAI-Fusion 4.0" loading="lazy">
+                </a>
+                <h3>SS5: GeoAI-Fusion 4.0: Next-Generation Geospatial Intelligence for Resilient and Sustainable Societies</h3>
+            </article>
+
+            <article class="ss-poster-card">
+                <a href="assets/SS/SS6.png" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/SS/SS6.png" alt="SS6 poster: Bridging Foundation Models and Autonomous Decision-Making using Agentic AI" loading="lazy">
+                </a>
+                <h3>SS6: Bridging Foundation Models and Autonomous Decision-Making using Agentic AI</h3>
+            </article>
+
+            <article class="ss-poster-card">
+                <a href="assets/SS/SS7.png" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/SS/SS7.png" alt="SS7 poster: Resilient Cross-Infrastructure Systems for Sustainable and Intelligent Societies" loading="lazy">
+                </a>
+                <h3>SS7: Resilient Cross-Infrastructure Systems for Sustainable and Intelligent Societies</h3>
+            </article>
+
+            <article class="ss-poster-card">
+                <a href="assets/SS/SS8.png" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/SS/SS8.png" alt="SS8 poster: Physical Intelligence, Smart Actuation, and Embodied Robotic Systems" loading="lazy">
+                </a>
+                <h3>SS8: Physical Intelligence, Smart Actuation, and Embodied Robotic Systems</h3>
+            </article>
         </div>
     </section>
 
@@ -2075,36 +2271,50 @@
             'use strict';
 
             const thumbs = document.querySelectorAll('.flyer-thumb');
-            const mainImgs = document.querySelectorAll('.flyer-main-img');
+            const slides = document.querySelectorAll('.flyer-slide');
+            const track = document.querySelector('.flyer-track');
+            const stage = document.querySelector('.flyer-stage');
             const showcase = document.querySelector('.flyer-showcase');
-            if (!thumbs.length || !mainImgs.length) return;
+            const prevBtn = document.querySelector('.flyer-nav-prev');
+            const nextBtn = document.querySelector('.flyer-nav-next');
+            if (!thumbs.length || !slides.length || !track) return;
 
             let currentIndex = 0;
             let timer = null;
             const ROTATE_MS = 4000;
 
             function showFlyer(index) {
-                currentIndex = index;
-                thumbs.forEach(function (thumb, i) {
-                    thumb.classList.toggle('active', i === index);
-                    thumb.setAttribute('aria-selected', i === index ? 'true' : 'false');
+                currentIndex = (index + thumbs.length) % thumbs.length;
+                track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+                thumbs.forEach(function (thumb) {
+                    thumb.classList.remove('active');
+                    thumb.setAttribute('aria-selected', 'false');
                 });
-                mainImgs.forEach(function (img, i) {
-                    img.classList.toggle('active', i === index);
+                void track.offsetWidth;
+                thumbs[currentIndex].classList.add('active');
+                thumbs[currentIndex].setAttribute('aria-selected', 'true');
+                slides.forEach(function (slide, i) {
+                    slide.classList.toggle('active', i === currentIndex);
                 });
                 restartTimer();
             }
 
             function nextFlyer() {
-                showFlyer((currentIndex + 1) % thumbs.length);
+                showFlyer(currentIndex + 1);
+            }
+
+            function prevFlyer() {
+                showFlyer(currentIndex - 1);
             }
 
             function restartTimer() {
                 if (timer) clearInterval(timer);
-                if (!document.hidden) {
+                if (!document.hidden && !paused) {
                     timer = setInterval(nextFlyer, ROTATE_MS);
                 }
             }
+
+            let paused = false;
 
             thumbs.forEach(function (thumb, i) {
                 thumb.addEventListener('click', function () {
@@ -2112,18 +2322,37 @@
                 });
             });
 
+            if (prevBtn) prevBtn.addEventListener('click', prevFlyer);
+            if (nextBtn) nextBtn.addEventListener('click', nextFlyer);
+
             if (showcase) {
                 showcase.addEventListener('mouseenter', function () {
+                    paused = true;
                     if (timer) {
                         clearInterval(timer);
                         timer = null;
                     }
                 });
                 showcase.addEventListener('mouseleave', function () {
+                    paused = false;
                     restartTimer();
                 });
             }
 
+            if (stage) {
+                let touchStartX = 0;
+                stage.addEventListener('touchstart', function (e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                stage.addEventListener('touchend', function (e) {
+                    const delta = e.changedTouches[0].screenX - touchStartX;
+                    if (Math.abs(delta) > 40) {
+                        if (delta < 0) nextFlyer(); else prevFlyer();
+                    }
+                }, { passive: true });
+            }
+
+            document.addEventListener('visibilitychange', restartTimer);
             restartTimer();
         })();
     </script>
