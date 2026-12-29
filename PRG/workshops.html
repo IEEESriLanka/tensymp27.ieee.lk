@@ -114,8 +114,8 @@
 /* Tag styling */
 .tag {
     display: inline-block;
-    background-color: #d1fae5; /* Tailwind’s green-100 */
-    color: #065f46;           /* Tailwind’s green-800 */
+    background-color: #d1fae5; /* Tailwindï¿½s green-100 */
+    color: #065f46;           /* Tailwindï¿½s green-800 */
     font-weight: 600;
     font-size: 0.8rem;
     padding: 3px 10px;
@@ -153,9 +153,112 @@
     border-bottom: 2px solid var(--primary);
 }
 
-.schedule-table tbody tr:hover {
-    background-color: #f9fafc;
-}
+    .schedule-table tbody tr:hover {
+        background-color: #f9fafc;
+    }
+
+    .workshops-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        margin-top: 25px;
+    }
+
+    .workshop-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-top: 4px solid var(--primary);
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 2px 12px rgba(0, 40, 85, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .workshop-code {
+        display: inline-block;
+        background: var(--primary);
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 4px;
+        letter-spacing: 0.05em;
+        align-self: flex-start;
+    }
+
+    .workshop-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #002244;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .workshop-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin: 0 0 6px 0;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .workshop-card p {
+        font-size: 0.9rem;
+        color: #444;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .workshop-card a {
+        color: var(--primary);
+    }
+
+    .workshop-persons-list {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.9rem;
+        color: #444;
+        line-height: 1.7;
+    }
+
+    .workshop-persons-list li {
+        margin-bottom: 10px;
+    }
+
+    .workshop-persons-list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .workshop-persons-list strong {
+        color: #222;
+    }
+
+    .content-section h4.workshop-title-bg {
+        width: 100%;
+        height: 170px;
+        box-sizing: border-box;
+        background-size: cover;
+        background-position: center;
+        border-radius: 6px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        margin: 0;
+        border-bottom: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #fff;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (max-width: 768px) {
+        .workshops-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 
     </style>
 </head>
@@ -252,9 +355,111 @@
 </section>
 
 <section class="content-section">
+    <h2>Workshops</h2>
     <p>
-        Further details will be announced soon.
+        IEEE TENSYMP 2027 offers a series of technical workshops covering emerging areas in artificial intelligence, wireless communications, semiconductor design, healthcare applications, quantum computing, cybersecurity and intelligent automation.
     </p>
+    <p>
+        The workshops will be conducted by academics, researchers and industry professionals with expertise in their respective fields. Participants can explore the workshop topics below and identify the sessions relevant to their interests.
+    </p>
+
+    <h3>Physical workshops</h3>
+    <div class="workshops-grid">
+
+        <div class="workshop-card">
+            <span class="workshop-code">PWS-1</span>
+            <h4 class="workshop-title workshop-title-bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assets/workshops/PWS-2.jpg');">Building Trustworthy Multimodal AI Systems and Their Practical Applications</h4>
+            <div>
+                <p class="workshop-label">Resource person</p>
+                <p><strong>Dr. Jayashree Rajesh Prasad</strong></p>
+                <p>Associate Dean (Research) and Head, Department of CSE (Artificial Intelligence &amp; Analytics), MIT School of Computing, MIT Art, Design &amp; Technology University, Pune, India.</p>
+                <p>Senior Member, IEEE | Chair, IEEE Computational Intelligence Society Chapter</p>
+                <p><a href="https://www.linkedin.com/in/dr-jayashree-rajesh-prasad-256621b/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a> &middot; <a href="https://vidwan.inflibnet.ac.in/profile/347269?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Vidwan Profile</a></p>
+            </div>
+        </div>
+
+        <div class="workshop-card">
+            <span class="workshop-code">PWS-2</span>
+            <h4 class="workshop-title workshop-title-bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assets/workshops/PWS-1.jpg');">Next-Generation Secure Wireless IoT Networks (NgWIoT): AI-Powered Secure Integrated Communication Framework for IoT Applications Beyond 5G</h4>
+            <div>
+                <p class="workshop-label">Resource person</p>
+                <p><strong>Dr. Rajesh Gupta</strong></p>
+                <p>Department of Computer Engineering &ndash; AI &amp; Big Data, Marwadi University, Rajkot, Gujarat, India.</p>
+                <p>Email: <a href="mailto:rgupta.ap@gmail.com">rgupta.ap@gmail.com</a></p>
+            </div>
+        </div>
+
+        <div class="workshop-card">
+            <span class="workshop-code">PWS-3</span>
+            <h4 class="workshop-title workshop-title-bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assets/workshops/PWS-4.svg');">Intelligent Distributed Information Processing Systems</h4>
+            <div>
+                <p class="workshop-label">Resource person</p>
+                <p><strong>K. K. Pattanaik</strong></p>
+                <p>ABV Indian Institute of Information Technology and Management, Gwalior, India.</p>
+                <p>Mode: Physical</p>
+                <p>Email: <a href="mailto:kkpatnaik@iiitm.ac.in">kkpatnaik@iiitm.ac.in</a></p>
+            </div>
+        </div>
+
+        <div class="workshop-card">
+            <span class="workshop-code">PWS-4</span>
+            <h4 class="workshop-title workshop-title-bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assets/workshops/PWS-3.jpg');">Open-Source Ecosystem for Chip Design</h4>
+            <div>
+                <p class="workshop-label">Resource persons</p>
+                <ul class="workshop-persons-list">
+                    <li><strong>Mr. Aloke Kumar Das</strong> &ndash; Founder and CEO of a fabless semiconductor company in India; Past Chair of CEDA and CASS Bangalore.</li>
+                    <li><strong>Mr. Sajal Mitta</strong> &ndash; Associate Director, Samsung Electronics, Bangalore; Current Chair of CEDA Bangalore.</li>
+                    <li><strong>Dr. Sarfraz Hussain</strong> &ndash; Assistant Professor, REVA University, Bangalore; Vice Chair, CASS Bangalore.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <h3>Online workshops</h3>
+    <div class="workshops-grid">
+
+        <div class="workshop-card">
+            <span class="workshop-code">OWS-1</span>
+            <h4 class="workshop-title">Development of a Multimodal Mathematical Framework for Patient-Specific Nanorobot Navigation in Primary and Metastatic Breast Cancer</h4>
+            <div>
+                <p><strong>Wickrama Arachchige Ruvini Maheshika Wickramaarachchi, MBBS</strong></p>
+                <p>University of Peradeniya, Sri Lanka.</p>
+                <p>Email: <a href="mailto:rvwickramaarachchi96@gmail.com">rvwickramaarachchi96@gmail.com</a></p>
+            </div>
+        </div>
+
+        <div class="workshop-card">
+            <span class="workshop-code">OWS-2</span>
+            <h4 class="workshop-title">Quantum Optimization in Communication and Computing (QOC2)</h4>
+            <div>
+                <p><strong>Dr. Nilotpal Chakraborty</strong></p>
+                <p>Indian Institute of Information Technology Guwahati, India.</p>
+                <p>Email: <a href="mailto:nilotpal@iiitg.ac.in">nilotpal@iiitg.ac.in</a></p>
+            </div>
+        </div>
+
+        <div class="workshop-card">
+            <span class="workshop-code">OWS-3</span>
+            <h4 class="workshop-title">Digital Privacy in the Connected World: Risks, Challenges, and Privacy-Enhancing Technologies</h4>
+            <div>
+                <p><strong>Mr. Sinthujan Ragunathan</strong></p>
+                <p>Lecturer in IT, SLIIT NORTHERN UNI. Holds a Master's degree in Cybersecurity from the University of Colombo.</p>
+                <p>Email: <a href="mailto:sinthujan.r@sliit.lk">sinthujan.r@sliit.lk</a></p>
+            </div>
+        </div>
+
+        <div class="workshop-card">
+            <span class="workshop-code">OWS-4</span>
+            <h4 class="workshop-title">Connected Intelligence in Practice: Building AI-Powered Automation with n8n</h4>
+            <div>
+                <p><strong>PPP Dinesh Asanka</strong></p>
+                <p>University of Kelaniya, Sri Lanka.</p>
+                <p>Email: <a href="mailto:dasanka@kln.ac.lk">dasanka@kln.ac.lk</a></p>
+            </div>
+        </div>
+
+    </div>
 </section>
 
 
@@ -317,7 +522,7 @@
 
         <div class="footer-bottom">
             <p>
-                © 2027 IEEE Sri Lanka Section · IEEE R10 TENSYMP 2027<br>
+                ï¿½ 2027 IEEE Sri Lanka Section ï¿½ IEEE R10 TENSYMP 2027<br>
                 <a href="https://tensymp27.ieee.lk" target="_blank" rel="noopener">https://tensymp27.ieee.lk</a>
                 All rights reserved.
             </p>

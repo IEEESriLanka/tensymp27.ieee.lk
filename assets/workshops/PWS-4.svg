@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#002855"/>
+      <stop offset="100%" stop-color="#00629B"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <g fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3">
+    <rect x="300" y="200" width="200" height="200" rx="10"/>
+    <rect x="335" y="235" width="130" height="130" rx="6" stroke="rgba(255,255,255,0.55)"/>
+    <path d="M340 200 V150 H280 M380 200 V130 H240 M420 200 V150 H480 M460 200 V130 H520"/>
+    <path d="M340 400 V450 H280 M380 400 V470 H240 M420 400 V450 H480 M460 400 V470 H520"/>
+    <path d="M300 240 H250 V180 M300 280 H220 V240 M300 320 H250 V380 M300 360 H220 V400"/>
+    <path d="M500 240 H550 V180 M500 280 H580 V240 M500 320 H550 V380 M500 360 H580 V400"/>
+  </g>
+  <g fill="rgba(255,255,255,0.6)">
+    <circle cx="280" cy="150" r="5"/><circle cx="240" cy="130" r="5"/>
+    <circle cx="480" cy="150" r="5"/><circle cx="520" cy="130" r="5"/>
+    <circle cx="280" cy="450" r="5"/><circle cx="240" cy="470" r="5"/>
+    <circle cx="480" cy="450" r="5"/><circle cx="520" cy="470" r="5"/>
+    <circle cx="250" cy="180" r="5"/><circle cx="220" cy="240" r="5"/>
+    <circle cx="250" cy="380" r="5"/><circle cx="220" cy="400" r="5"/>
+    <circle cx="550" cy="180" r="5"/><circle cx="580" cy="240" r="5"/>
+    <circle cx="550" cy="380" r="5"/><circle cx="580" cy="400" r="5"/>
+  </g>
+</svg>
